@@ -24,8 +24,8 @@ maven-test-job:
             - target/my-webapp.war
         reports:
             junit:
-                - target/surefire-reports/TESTcom.example.AppTest-junit.xml
-                - target/surefire-reports/TESTcom.example.MyServletTest-junit.xml  
+                - target/surefire-reports/TEST-com.example.AppTest-junit.xml
+                - target/surefire-reports/TEST-com.example.MyServletTest-junit.xml  
         untracked: false
         when: on_success
         access: all
