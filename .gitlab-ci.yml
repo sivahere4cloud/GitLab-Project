@@ -62,5 +62,15 @@ docker-job:
     script: 
      - docker build -t sivahere/gitlab:$PROJECT_ID .
      - docker push sivahere/gitlab:$PROJECT_ID
-            
+
+docker-job-run:
+    stage: docker-run-stage
+    tags:
+      - ec2
+      - project
+      - run
+    
+    script: 
+     - docker run -d --name my-webapp -p 8080:8080 sivahere/gitlab:$CI_PROJECT_ID
+        
           
