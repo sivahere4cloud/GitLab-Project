@@ -92,5 +92,6 @@ kubernetes-job:
         - project 
     script: 
         - aws eks update-kubeconfig --region us-east-1 -name cluster-project
+        - kubectl apply -f Application.yaml
                
           
