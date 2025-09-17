@@ -1,7 +1,7 @@
 stages:
   - maven-test-stage
   - sonarqube-stage
-  - docker-build-stage
+  - docker-build-stages
   - docker-push-stage
   - docker-run-stage
   - aws-configuration-stage
@@ -52,7 +52,7 @@ sonarqube-job:
     - if: $CI_COMMIT_BRANCH == 'develop'
 
 docker-job:
-    stage: docker-build-stage
+    stage: docker-build-stages
     tags:
       - ec2
       - project
