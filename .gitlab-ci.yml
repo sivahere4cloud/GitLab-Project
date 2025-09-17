@@ -87,9 +87,9 @@ aws-configuration-job:
 kubernetes-job:
     stage: kubernetes-stage
     tags:
-        - ec2
-        - java
-        - project 
+      - ec2
+      - project
+      - run 
     script: 
         - aws eks update-kubeconfig --region us-east-1 -name cluster-project
         - kubectl apply -f Application.yaml
