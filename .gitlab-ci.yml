@@ -58,6 +58,6 @@ docker-job:
       - project
       - run
     script: 
-             - docker build -t sivahere/gitlab:$PROJECT_ID .
+     - docker build -t sivahere/gitlab:$PROJECT_ID .
             
           
