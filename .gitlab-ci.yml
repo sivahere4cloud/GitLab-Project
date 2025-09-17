@@ -52,14 +52,23 @@ stages:
     - if: $CI_COMMIT_BRANCH == 'develop'
 
 docker-job:
-    stage: docker-build-stage
-    tags:
-      - ec2
-      - project
-      - run
-    before_script:
-             - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
-    script: 
-             - docker build -t sivahere/gitlab:$PROJECT_ID .
-             - docker push sivahere/gitlab:$PROJECT_ID
-          
+  stage: docker-build-stage
+  image: docker:20.10.16
+  services:
+    - name: docker:20.10.16-dind
+      # optional: command: ["--storage-driver=overlay2"]
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""        # disable TLS so docker client talks over plain TCP to the dind service
+  tags:
+    - ec2
+    - project
+    - run
+  # IMPORTANT: the runner must allow privileged mode for docker:dind to function
+  privileged: true
+  before_script:
+    - docker info
+    - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+  script:
+    - docker build -t sivahere/gitlab:$PROJECT_ID .
+    - docker push sivahere/gitlab:$PROJECT_ID
