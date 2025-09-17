@@ -72,5 +72,16 @@ docker-job:
     
     script: 
      - docker run -d --name my-webapp -p 8080:8080 sivahere/gitlab:$CI_PROJECT_ID
+
+aws-configuration-job:
+    stage: aws-configuration-stage
+    tags:
+      - ec2
+      - project
+      - run 
+    script:
+        - aws configure set aws_access_key_id ${AWS_ACCESS_KEY_ID}    
+        - aws configure set aws_secret_access_key ${AWS_SECRET_ACCESS_KEY}
+        - aws configure set default_region ${AWS_DEFAULT_REGION
         
           
