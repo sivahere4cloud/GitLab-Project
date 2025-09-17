@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: project-k8s
-        image: registry.gitlab.com/devopsagents/java-project:latest
+        image: sivahere/gitlab:$PROJECT_ID
         ports:
         - containerPort: 8080  
 
