@@ -21,7 +21,7 @@
         </repository>
         <repository>
             <id>gitlab-maven-static</id>
-            <url>https://gitlab.com/api/v4/projects/${PROJECT_ID}/packages/maven</url>
+            <url>https://gitlab.com/api/v4/projects/${CI_PROJECT_ID}/packages/maven</url>
         </repository>
     </repositories>
 
@@ -32,7 +32,7 @@
         </repository>
         <snapshotRepository>
             <id>gitlab-maven-static</id>
-            <url>https://gitlab.com/api/v4/projects/${PROJECT_ID}/packages/maven</url>
+            <url>https://gitlab.com/api/v4/projects/${CI_PROJECT_ID}/packages/maven</url>
         </snapshotRepository>
     </distributionManagement>
 
