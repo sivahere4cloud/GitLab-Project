@@ -5,7 +5,7 @@ stages:
   - docker-push-stage
   - docker-run-stage
   - aws-configuration-stage
-  - kubernetes-stage
+  - kubernetes-stages
 maven-test-job:
     stage: maven-test-stage
     tags:
@@ -85,7 +85,7 @@ aws-configuration-job:
         - aws configure set aws_secret_access_key ${AWS_SECRET_ACCESS_KEY}
         - aws configure set default_region ${AWS_DEFAULT_REGION}
 kubernetes-job:
-  stage: kubernetes-stage
+  stage: kubernetes-stages
   tags:
     - ec2
     - project
