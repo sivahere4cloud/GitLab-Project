@@ -1,6 +1,5 @@
 stages:
   - maven-test-stage
-  
   - sonarqube-stage
   - docker-build-stage
   - docker-push-stage
@@ -30,5 +29,3 @@ maven-test-job:
         when: on_success
         access: all
         expire_in: 30 days   
-
-          

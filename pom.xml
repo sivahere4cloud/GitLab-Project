@@ -12,7 +12,9 @@
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
         <sonar.qualitygate.wait>true</sonar.qualitygate.wait>
-
+        <sonar.projectKey>gitlab_java_project_ec2_java-project_11092744-a733-4ac1-b7ac-ba76a9bc5ed4</sonar.projectKey>
+        <sonar.projectName>java-project</sonar.projectName>
+       <sonar.qualitygate.wait>true</sonar.qualitygate.wait>
     </properties>
     
     
