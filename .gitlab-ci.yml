@@ -90,7 +90,7 @@ kubernetes-job:
     - ec2
     - project
     - run
-  image: bitnami/kubectl:latest   # ✅ ensures kubectl is available
+  #image: bitnami/kubectl:latest   # ✅ ensures kubectl is available
   script:
     - aws eks update-kubeconfig --region us-east-1 --name cluster-project
     - kubectl apply -f Application.yaml
