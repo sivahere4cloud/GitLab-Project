@@ -1,6 +1,5 @@
 stages:
   - maven-test-stage
-  
   - sonarqube-stage
   - docker-build-stage
   - docker-push-stage
@@ -52,4 +51,14 @@ sonarqube-job:
     - if: $CI_COMMIT_BRANCH == 'main'
     - if: $CI_COMMIT_BRANCH == 'develop'
 
+docker-job:
+    stage: docker-build-stage
+    tags:
+      - ec2
+      - project
+      - run
+    script: 
+             - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+             - docker build -t sivahere/gitlab:$PROJECT_ID .
+             - docker push sivahere/gitlab:$PROJECT_ID
           
