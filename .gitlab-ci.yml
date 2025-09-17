@@ -6,7 +6,7 @@ stages:
   - docker-run-stage
   - aws-configuration-stage
   - kubernetes-stage
-.maven-test-job:
+maven-test-job:
     stage: maven-test-stage
     tags:
         - ec2
