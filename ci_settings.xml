@@ -6,8 +6,8 @@
       <configuration>
         <httpHeaders>
           <property>
-            <name>Job-Token</name>
-            <value>${CI_JOB_TOKEN}</value>
+            <name>private-token</name>
+            <value>glpat-yxfOz6lrsUmOakqEhI00B286MQp1Omh3Mml4Cw.01.120nic0nl</value>
           </property>
         </httpHeaders>
       </configuration>
