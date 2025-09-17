@@ -71,7 +71,8 @@ docker-job-run:
       - run
     
     script: 
-     - docker run -d --name my-webapp -p 8080:8080 sivahere/gitlab:$CI_PROJECT_ID
+     - docker run -d --name my-webapp-v2 -p 8080:8080 sivahere/gitlab:$PROJECT_ID
+
 
 aws-configuration-job:
     stage: aws-configuration-stage
