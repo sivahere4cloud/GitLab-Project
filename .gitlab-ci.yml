@@ -1,6 +1,6 @@
 stages:
   - maven-test-stage
-  - maven-deploy-stage
+  - maven-deploy-stage1
   - sonarqube-stage
   - docker-build-stage
   - docker-push-stage
@@ -31,7 +31,7 @@ maven-test-job:
         access: all
         expire_in: 30 days   
 deploy:
-    stage: maven-deploy-stage
+    stage: maven-deploy-stage1
     tags:
         - ec2
         - project
