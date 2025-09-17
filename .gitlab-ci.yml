@@ -63,7 +63,7 @@ docker-job:
      - docker build -t sivahere/gitlab:$PROJECT_ID .
      - docker push sivahere/gitlab:$PROJECT_ID
 
-docker-job-run:
+.docker-job-run:
     stage: docker-run-stage
     tags:
       - ec2
