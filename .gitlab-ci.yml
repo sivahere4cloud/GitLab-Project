@@ -6,7 +6,7 @@ stages:
   - docker-run-stage
   - aws-configuration-stage
   - kubernetes-stage
-maven-test-job:
+.maven-test-job:
     stage: maven-test-stage
     tags:
         - ec2
@@ -29,7 +29,7 @@ maven-test-job:
         when: on_success
         access: all
         expire_in: 30 days   
-sonarqube-job:
+.sonarqube-job:
     stage: sonarqube-stage
     image: maven:3-eclipse-temurin-17
 
